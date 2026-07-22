@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lubanga Rogers — Senior Product Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14110F;
+    --ink-soft:#221D18;
+    --paper:#FFF8EC;
+    --paper-dim:#F3ECDA;
+    --marigold:#FFB100;
+    --vermillion:#FF4526;
+    --teal:#0B6E4F;
+    --cobalt:#2B4EFF;
+    --cream:#FFF8EC;
+    --line: rgba(20,17,15,0.12);
+    --line-dark: rgba(255,248,236,0.16);
+    --display: 'Space Grotesk', sans-serif;
+    --serif: 'Fraunces', serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: var(--display);
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+
+  ::selection{ background: var(--marigold); color: var(--ink); }
+
+  :focus-visible{
+    outline: 3px solid var(--cobalt);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position: fixed;
+    top:0; left:0; right:0;
+    z-index: 100;
+    background: rgba(20,17,15,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .nav-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding: 16px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color: var(--cream);
+  }
+  .nav-mark{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .logo-badge{
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(155deg, var(--marigold) 0%, var(--vermillion) 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: var(--display);
+    font-weight:700;
+    font-size: 15px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    flex-shrink:0;
+  }
+  .logo-word{
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    font-weight:500;
+    line-height:1.3;
+  }
+  .logo-word b{ display:block; font-size:13px; color: var(--cream); font-weight:600; }
+  .logo-word small{ display:block; font-size:10.5px; color: rgba(255,248,236,0.55); letter-spacing:0.08em; text-transform:uppercase; }
+  .nav-links{ display:flex; gap:28px; }
+  .nav-links a{
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    color: rgba(255,248,236,0.75);
+    transition: color .2s ease;
+  }
+  .nav-links a:hover{ color: var(--marigold); }
+  .nav-toggle{ display:none; }
+
+  @media (max-width: 720px){
+    .nav-links{ display:none; }
+  }
+/* profile wrapper */
+.profile-wrapper img{
+
+  width: 200px;
+  height: 200px;
+  border-radius: 100%;
+  border: 5px solid #FFB100;
+}
+.profile-wrapper{
+  padding: 20px;
+}
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 100px 0 120px;
+    overflow:hidden;
+  }
+  .hero-marks{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+  }
+  .hero-mark{
+    position:absolute;
+    font-family: var(--display);
+    font-weight:700;
+    line-height:1;
+    opacity:0.5;
+    user-select:none;
+  }
+  .hero-mark.m1{ top:8%; right:-2%; font-size: clamp(90px,14vw,220px); color: var(--marigold); opacity:0.5; transform: rotate(-6deg); }
+  .hero-mark.m2{ bottom:6%; right:16%; font-size: clamp(60px,8vw,130px); color: var(--vermillion); opacity:0.35; transform: rotate(4deg); }
+  .hero-mark.m3{ bottom:-6%; left:-3%; font-size: clamp(70px,10vw,160px); color: var(--teal); opacity:0.35; transform: rotate(-3deg); }
+
+  .hero-inner{
+    position:relative;
+    z-index:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  .logo-badge-lg{
+    width: 64px; height:64px;
+    border-radius: 16px;
+    background: linear-gradient(155deg, var(--marigold) 0%, var(--vermillion) 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: var(--display);
+    font-weight:700;
+    font-size: 26px;
+    color: var(--ink);
+    letter-spacing:-0.02em;
+    margin-bottom: 28px;
+  }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--marigold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom: 28px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 8px; height:8px;
+    background: var(--marigold);
+    border-radius:50%;
+    display:inline-block;
+  }
+  .hero h1{
+    font-size: clamp(48px, 9vw, 116px);
+    line-height: 0.98;
+    font-weight:700;
+    letter-spacing: -0.02em;
+    max-width: 1000px;
+  }
+  .hero .role{
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(24px, 3.4vw, 40px);
+    color: var(--paper-dim);
+    margin-top: 18px;
+  }
+  .hero p.lede{
+    font-family: var(--serif);
+    font-size: clamp(17px, 2vw, 22px);
+    max-width: 680px;
+    line-height:1.55;
+    color: rgba(255,248,236,0.82);
+    margin-top: 28px;
+  }
+  .hero-cta{
+    margin-top: 44px;
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family: var(--mono);
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
+    padding: 15px 26px;
+    border-radius: 999px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    border: 1px solid transparent;
+    transition: transform .18s ease, background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn-primary{ background: var(--marigold); color: var(--ink); font-weight:600; }
+  .btn-primary:hover{ transform: translateY(-2px); background:#ffc23d; }
+  .btn-ghost{ border-color: var(--line-dark); color: var(--cream); }
+  .btn-ghost:hover{ transform: translateY(-2px); border-color: var(--marigold); color: var(--marigold); }
+
+  /* ---------- STAT STRIP ---------- */
+  .stats{
+    background: var(--ink-soft);
+    border-top: 1px solid var(--line-dark);
+    border-bottom: 1px solid var(--line-dark);
+    overflow-x:auto;
+   
+  }
+  .stats-row{
+    display:flex;
+    min-width:fit-content;
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: middle;
+    margin:auto;
+    text-align: center;
+    
+  }
+  .stat{
+    padding: 34px 40px;
+    border-right: 1px solid var(--line-dark);
+    min-width: 220px;
+  }
+  .stat .num{
+    font-size: 40px;
+    font-weight:700;
+    line-height:1;
+  }
+  .stat .label{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: rgba(255,248,236,0.65);
+    margin-top: 10px;
+    line-height:1.4;
+    max-width: 190px;
+  }
+  .stat.c-marigold .num{ color: var(--marigold); }
+  .stat.c-vermillion .num{ color: var(--vermillion); }
+  .stat.c-teal .num{ color: #35C48A; }
+  .stat.c-cobalt .num{ color: #7C90FF; }
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{ padding: 110px 0; }
+  .sec-head{ margin-bottom: 56px; max-width: 640px; }
+  .sec-eyebrow{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vermillion);
+    margin-bottom: 14px;
+  }
+  .sec-head h2{
+    font-size: clamp(30px, 4.5vw, 48px);
+    font-weight:700;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{ background: var(--paper); }
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 64px;
+    align-items:start;
+  }
+  .about-card{
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 22px;
+    padding: 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .about-card .initials{
+    font-size: 88px;
+    font-weight:700;
+    color: var(--marigold);
+    line-height:1;
+  }
+  .about-card .loc{
+    font-family: var(--mono);
+    font-size: 13px;
+    color: rgba(255,248,236,0.7);
+    margin-top: 18px;
+  }
+  .about-photo{
+    margin-top: 22px;
+    border-radius: 14px;
+    overflow:hidden;
+    height: 160px;
+  }
+  .about-photo img{
+    width:100%; height:100%;
+    object-fit:cover;
+    filter: grayscale(20%) contrast(1.05);
+  }
+  .about-card .divider{
+    height:1px;
+    background: var(--line-dark);
+    margin: 26px 0;
+  }
+  .about-fact{ display:flex; justify-content:space-between; font-family: var(--mono); font-size:13px; padding: 8px 0; border-bottom: 1px solid var(--line-dark); }
+  .about-fact:last-child{ border-bottom:none; }
+  .about-fact span:first-child{ color: rgba(255,248,236,0.55); }
+
+  .about-body p{
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+  .about-body p + p{ margin-top: 20px; }
+  .about-body .highlight{ color: var(--vermillion); font-style: italic; }
+
+  @media (max-width: 860px){
+    .about-grid{ grid-template-columns: 1fr; }
+  }
+
+  /* ---------- EXPERIENCE TIMELINE ---------- */
+  .experience{ background: var(--ink); color: var(--cream); }
+  .experience .sec-eyebrow{ color: var(--marigold); }
+  .timeline{
+    position:relative;
+    border-left: 2px solid var(--line-dark);
+    padding-left: 40px;
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom: 56px;
+  }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left: -46px;
+    top: 6px;
+    width: 12px; height:12px;
+    border-radius:50%;
+    background: var(--marigold);
+    border: 3px solid var(--ink);
+    box-shadow: 0 0 0 2px var(--marigold);
+  }
+  .tl-date{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--marigold);
+    letter-spacing:0.03em;
+    margin-bottom:8px;
+  }
+  .tl-role{ font-size: 24px; font-weight:700; }
+  .tl-company{ font-family: var(--serif); font-style: italic; color: var(--paper-dim); font-size: 18px; margin-top:2px; }
+  .tl-bullets{ margin-top: 16px; display:flex; flex-direction:column; gap:8px; max-width: 720px; }
+  .tl-bullets li{
+    font-size: 15px;
+    line-height:1.6;
+    color: rgba(255,248,236,0.82);
+    padding-left: 20px;
+    position:relative;
+  }
+  .tl-bullets li::before{
+    content:"→";
+    position:absolute; left:0; color: var(--vermillion);
+  }
+
+  /* ---------- CASE STUDIES ---------- */
+  .work{ background: var(--paper); }
+  .case-grid{ display:flex; flex-direction:column; gap: 28px; }
+  .case{
+    border-radius: 24px;
+    color: var(--cream);
+    position:relative;
+    overflow:hidden;
+  }
+  .case.c1{ background: linear-gradient(155deg, #C97A00 0%, var(--marigold) 100%); color: var(--ink); }
+  .case.c2{ background: linear-gradient(155deg, #9c1c0d 0%, var(--vermillion) 100%); }
+  .case.c3{ background: linear-gradient(155deg, #063b2b 0%, var(--teal) 100%); }
+
+  .case-image{
+    position:relative;
+    height: 200px;
+    width:100%;
+    background-size: cover;
+    background-position: center;
+    overflow:hidden;
+  }
+  .case-image::after{
+    content:"";
+    position:absolute;
+    inset:0;
+  }
+  .case.c1 .case-image::after{ background: linear-gradient(155deg, rgba(201,122,0,0.75) 0%, rgba(255,177,0,0.55) 100%); mix-blend-mode: multiply; }
+  .case.c2 .case-image::after{ background: linear-gradient(155deg, rgba(156,28,13,0.8) 0%, rgba(255,69,38,0.6) 100%); mix-blend-mode: multiply; }
+  .case.c3 .case-image::after{ background: linear-gradient(155deg, rgba(6,59,43,0.8) 0%, rgba(11,110,79,0.6) 100%); mix-blend-mode: multiply; }
+  .case-image img{
+    width:100%; height:100%;
+    object-fit: cover;
+    filter: grayscale(35%) contrast(1.05);
+  }
+
+  .case-body{
+    padding: 48px;
+    display:grid;
+    grid-template-columns: 0.9fr 2fr;
+    gap: 40px;
+  }
+
+  .case-left{ display:flex; flex-direction:column; justify-content:space-between; }
+  .case-tag{ font-family: var(--mono); font-size: 12px; letter-spacing:0.05em; text-transform:uppercase; opacity:0.75; }
+  .case-name{ font-size: 34px; font-weight:700; margin-top: 14px; line-height:1.05; }
+  .case-meta{ font-family: var(--serif); font-style: italic; font-size:15px; margin-top:10px; opacity:0.85; }
+  .case-result{
+    margin-top: 24px;
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 10px 14px;
+    background: rgba(0,0,0,0.18);
+    border-radius: 10px;
+    display:inline-block;
+    width: fit-content;
+  }
+  .case.c1 .case-result{ background: rgba(0,0,0,0.12); }
+
+  .case-right{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .case-col h4{
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    opacity:0.7;
+    margin-bottom: 10px;
+  }
+  .case-col p, .case-col li{ font-size: 14.5px; line-height:1.6; }
+  .case-col ul{ display:flex; flex-direction:column; gap:6px; }
+  .case-col li::before{ content:"— "; }
+
+  @media (max-width: 900px){
+    .case-body{ grid-template-columns: 1fr; }
+    .case-right{ grid-template-columns: 1fr; }
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills{ background: var(--ink); color: var(--cream); }
+  .skills .sec-eyebrow{ color: var(--teal); }
+  .skill-groups{ display:grid; grid-template-columns: repeat(2,1fr); gap: 40px; }
+  .skill-group h3{
+    font-family: var(--mono);
+    font-size: 13px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color: var(--marigold);
+    margin-bottom: 18px;
+  }
+  .pill-row{ display:flex; flex-wrap:wrap; gap:10px; }
+  .pill{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line-dark);
+    color: rgba(255,248,236,0.85);
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .pill:hover{ border-color: var(--vermillion); color: var(--vermillion); }
+  @media (max-width: 720px){ .skill-groups{ grid-template-columns: 1fr; } }
+
+  /* ---------- PARTNERSHIPS / COMMUNITY ---------- */
+  .partners{ background: var(--paper-dim); }
+  .partners-grid{ display:grid; grid-template-columns: 1.2fr 1fr; gap: 60px; }
+  .partner-list{ display:flex; flex-direction:column; gap:0; }
+  .partner-list li{
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 17px;
+    font-weight:500;
+    display:flex;
+    justify-content:space-between;
+  }
+  .partner-list li span{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--vermillion);
+  }
+  .community p{
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height:1.65;
+  }
+  .edu-block{ margin-top: 28px; }
+  .edu-block h4{ font-family: var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.05em; color: var(--teal); margin-bottom:10px; }
+  .edu-item{ font-size: 14.5px; margin-bottom: 6px; }
+  .edu-item b{ font-weight:600; }
+  @media (max-width: 860px){ .partners-grid{ grid-template-columns: 1fr; gap:40px; } }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  .contact{
+    background: var(--ink);
+    color: var(--cream);
+    padding: 120px 0 60px;
+    text-align:center;
+  }
+  .contact h2{
+    font-size: clamp(36px, 7vw, 76px);
+    font-weight:700;
+    letter-spacing:-0.02em;
+    max-width: 760px;
+    margin: 0 auto;
+    line-height:1.05;
+  }
+  .contact h2 .accent{ color: var(--marigold); }
+  .contact p.sub{
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--paper-dim);
+    margin-top: 20px;
+  }
+  .contact-cta{
+    margin-top: 40px;
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .contact-links{
+    margin-top: 70px;
+    display:flex;
+    justify-content:center;
+    gap: 36px;
+    flex-wrap:wrap;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  .contact-links a{ color: rgba(255,248,236,0.7); transition: color .2s ease; }
+  .contact-links a:hover{ color: var(--marigold); }
+  .foot-note{
+    margin-top: 60px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: rgba(255,248,236,0.35);
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{
+    opacity:0;
+    transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-mark" aria-label="Rogers Lubanga — home">
+      <span class="logo-badge">LR</span>
+      <span class="logo-word"><b>Lubanga Rogers</b><small>Portfolio</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Case Studies</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-marks" aria-hidden="true">
+    <div class="hero-mark m1">3×</div>
+    <div class="hero-mark m2">10×</div>
+    <div class="hero-mark m3">4×</div>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="profile-wrapper"><img src="./imgs/profile photo.png" alt="Lubanga"></div>
+    <div class="eyebrow">Kampala, Uganda · Available for new roles</div>
+    <h1>Lubanga Rogers</h1>
+    <div class="role">Senior Product Manager</div>
+    <p class="lede">I Build products from zero to one, then grow them progressively over time. Six years+ shipping products across fintech, agri-tech, e-commerce, social impact, and more — for teams that need growth, not just features.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="mailto:lubangarogers733@gmail.com">Email me →</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/lubanga-rogers-a4b354160/" target="_blank" rel="noopener">View LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stats-row">
+    <div class="stat c-marigold">
+      <div class="num">6+</div>
+      <div class="label">years of Product Development Experience</div>
+    </div>
+    <div class="stat c-vermillion">
+      <div class="num">4+</div>
+      <div class="label">Products Built from ideation.Launch.Early Growth</div>
+    </div>
+    <div class="stat c-teal">
+      <div class="num">$1.5M</div>
+      <div class="label">Valuation impact driven at UzaziHub</div>
+    </div>
+    <div class="stat c-cobalt">
+      <div class="num">$250k</div>
+      <div class="label">Pre-seed raise informed at LyricTape</div>
+    </div>
+    <div class="stat c-marigold">
+      <div class="num">100%</div>
+      <div class="label">Cut in activation funnel drop-offs Across</div>
+    </div>
+    <div class="stat c-vermillion">
+      <div class="num">50k+</div>
+      <div class="label">Lives impacted from Innovations Created</div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">About Me</div>
+      <h2>Turning Chaos into High-Impact Products.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <div class="initials">L R</div>
+        <div class="loc">Kampala, Uganda</div>
+        <!-- <div class="about-photo">
+          <img src="https://images.unsplash.com/photo-1758873268998-2f77c2d38862?fm=jpg&q=70&w=1200&auto=format&fit=crop" alt="Cross-functional product team collaborating around a whiteboard" loading="lazy">
+        </div> -->
+        <div class="divider"></div>
+        <div class="about-fact"><span>Experience</span><span>6+ years</span></div>
+        <div class="about-fact"><span>Languages</span><span>English, Luganda</span></div>
+        <div class="about-fact"><span>Certification</span><span>Lean Six Sigma — White Belt</span></div>
+        <div class="about-fact"><span>Education</span><span>BSc Information Technology</span></div>
+      </div>
+      <div class="about-body reveal">
+        <p>I'm a results-driven product leader with <span class="highlight">6+ years managing the full product lifecycle</span> — from zero-to-one launches to scaled growth — across fintech, agri-tech, e-commerce, entertainment, and social impact.</p>
+        <p>My work sits at the intersection of data, design, and delivery: I run the research, prioritize the roadmap, then lead cross-functional and distributed teams to ship it. Along the way I've helped raise capital, grow revenue, and bring digital products to communities most roadmaps overlook — including two refugee settlements in partnership with UNCDF and the Danish Refugee Council.</p>
+        <p>Off the roadmap, I mentor aspiring product managers across Uganda's growing product community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Experience</div>
+      <h2>Six years, four products, one throughline: ship it, then scale it.</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-date">OCT 2023 — PRESENT</div>
+        <div class="tl-role">Senior Product Manager</div>
+        <div class="tl-company">UzaziHub, Uganda</div>
+        <ul class="tl-bullets">
+          <li>Drove a 3× increase in Average Order Value and grew the active user base 40% in 18 months.</li>
+          <li>Led usability overhauls across marketplace, vendor hub, and courier hub — cutting activation drop-off 60%.</li>
+          <li>Built a 3-tier market segmentation framework that quadrupled revenue from high-ticket accounts, contributing to a $1.5M valuation.</li>
+          <li>Improved vendor retention 40% over 24 months through a full vendor lifecycle strategy.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">JAN 2022 — MAY 2023</div>
+        <div class="tl-role">Senior Product Manager</div>
+        <div class="tl-company">LyricTape, Uganda</div>
+        <ul class="tl-bullets">
+          <li>Co-defined product vision and go-to-market strategy with the executive team from day one.</li>
+          <li>Led market research and positioning work that contributed to a $250k pre-seed raise.</li>
+          <li>Shipped a launch plan that acquired 3,000 users in the first 24 weeks.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">JAN 2020 — DEC 2021</div>
+        <div class="tl-role">Product Manager</div>
+        <div class="tl-company">Backspace Ivy, Uganda</div>
+        <ul class="tl-bullets">
+          <li>Led end-to-end development of Abiro, a financial literacy platform, with UNCDF, Response Innovation Lab, and the Danish Refugee Council.</li>
+          <li>Ran feasibility research across 2 refugee settlements (500+ households), cutting post-launch rework 70%.</li>
+          <li>Grew Monthly Active Users 10×, from 2,000 to 20,000, within 6 months of launch.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">2019</div>
+        <div class="tl-role">Associate Product Manager</div>
+        <div class="tl-company">Ezyagric, Uganda</div>
+        <ul class="tl-bullets">
+          <li>Managed early-stage development of Agrishop, connecting smallholder farmers to input vendors.</li>
+          <li>Ran Scrum ceremonies that improved sprint velocity and cross-functional alignment.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Case studies</div>
+      <h2>Three products. Three markets. One habit of making the numbers move.</h2>
+    </div>
+    <div class="case-grid">
+
+      <div class="case c1 reveal">
+        <div class="case-image">
+          <img src="./imgs/uzazi Hub.png" alt="uzazihub.com" loading="lazy">
+        </div>
+        <div class="case-body">
+          <div class="case-left">
+            <div>
+              <div class="case-tag">E-commerce</div>
+              <div class="case-name">UzaziHub</div>
+              <div class="case-meta">3-sided marketplace: buyers, vendors, couriers</div>
+            </div>
+            <div class="case-result"> 20k+ users · $1.5M valuation</div>
+          </div>
+          <div class="case-right">
+            <div class="case-col">
+              <h4>Problem</h4>
+              <p>A young marketplace for maternity & baby products with a leaky activation funnel, flat order values, and no framework for which accounts actually mattered.</p>
+            </div>
+            <div class="case-col">
+              <h4>Approach</h4>
+              <ul>
+                <li>Usability overhaul across 3 modules</li>
+                <li>3-tier customer segmentation</li>
+                <li>Vendor lifecycle & retention strategy</li>
+                <li>Quarterly research + rapid prototyping</li>
+              </ul>
+            </div>
+            <div class="case-col">
+              <h4>Result</h4>
+              <ul>
+                <li>60% less activation drop-off</li>
+                <li>4× revenue from top accounts</li>
+                <li>40% vendor retention gain</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case c2 reveal">
+        <div class="case-image">
+          <img src="./imgs/Lyrictape.png" alt="lyrictape.co" loading="lazy">
+        </div>
+        <div class="case-body">
+          <div class="case-left">
+            <div>
+              <div class="case-tag">Entertainment · 2022—2023</div>
+              <div class="case-name">LyricTape</div>
+              <div class="case-meta">Zero-to-one launch, pre-seed stage</div>
+            </div>
+            <div class="case-result">$250k raised · 3K+ users / 24 weeks post launch</div>
+          </div>
+          <div class="case-right">
+            <div class="case-col">
+              <h4>Problem</h4>
+              <p>An early-stage team needed a validated product direction and a story investors would fund.</p>
+            </div>
+            <div class="case-col">
+              <h4>Approach</h4>
+              <ul>
+                <li>Co-built vision & GTM with execs</li>
+                <li>UX research + A/B experimentation</li>
+                <li>A series of Design Sprints</li>
+                <li>RICE / MoSCoW-prioritized backlog</li>
+                <li>Robust Engineering Frameworks</li>
+                <li>Structured launch plan</li>
+                <li>Post Launch Analysis</li>
+              </ul>
+            </div>
+            <div class="case-col">
+              <h4>Result</h4>
+              <ul>
+                <li>$250k pre-seed raise</li>
+                <li>On-time market launch</li>
+                <li>3K+ users in 24 weeks post launch</li>
+                <li>High NPS Scores</li>
+                
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case c3 reveal">
+        <div class="case-image">
+          <img src="./imgs/Abiro.png" alt="Abiro" loading="lazy">
+        </div>
+        <div class="case-body">
+          <div class="case-left">
+            <div>
+              <div class="case-tag">Social impact · 2020—2021</div>
+              <div class="case-name">Abiro</div>
+              <div class="case-meta">Financial literacy, with UNCDF & Danish Refugee Council</div>
+            </div>
+            <div class="case-result">10× MAU · 70% less rework</div>
+          </div>
+          <div class="case-right">
+            <div class="case-col">
+              <h4>Problem</h4>
+              <p>Underserved and refugee communities lacked accessible financial literacy tools in the COVID19 pandemic — and a costly wrong guess wasn't an option.</p>
+            </div>
+            <div class="case-col">
+              <h4>Approach</h4>
+              <ul>
+                <li>Feasibility research, 2 settlements</li>
+                <li>500+ households surveyed</li>
+                <li>Real-time performance dashboards</li>
+                <li>Structured feedback loop</li>
+              </ul>
+            </div>
+            <div class="case-col">
+              <h4>Result</h4>
+              <ul>
+                <li>70% less post-launch rework</li>
+                <li>MAU grew 2,000 → 20,000 in 6 months</li>
+                <li>On-schedule pilot across both sites</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Skills & tools</div>
+      <h2>The stack behind the strategy.</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group reveal">
+        <h3>Strategy & process</h3>
+        <div class="pill-row">
+          <span class="pill">Product Strategy & Roadmapping</span>
+          <span class="pill">Agile — Scrum, Lean, Kanban</span>
+          <span class="pill">RICE & MoSCoW Prioritization</span>
+          <span class="pill">Go-to-Market Strategy</span>
+          <span class="pill">Growth Hacking</span>
+          <span class="pill">Lean Six Sigma</span>
+          <span class="pill">Process Optimization</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Research & data</h3>
+        <div class="pill-row">
+          <span class="pill">UX Research</span>
+          <span class="pill">Market & Competitive Analysis</span>
+          <span class="pill">Data Analytics & Performance Tracking</span>
+          <span class="pill">SQL — basic queries</span>
+          <span class="pill">Amplitude</span>
+          <span class="pill">Mixpanel</span>
+          <span class="pill">Google Analytics</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Tools</h3>
+        <div class="pill-row">
+          <span class="pill">Jira</span>
+          <span class="pill">Asana</span>
+          <span class="pill">Trello</span>
+          <span class="pill">ClickUp</span>
+          <span class="pill">Notion</span>
+          <span class="pill">GitHub Projects</span>
+          <span class="pill">Dovetail</span>
+          <span class="pill">Figma</span>
+          <span class="pill">Miro</span>
+          <span class="pill">Canva</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Collaboration</h3>
+        <div class="pill-row">
+          <span class="pill">Stakeholder Management</span>
+          <span class="pill">Cross-functional Leadership</span>
+          <span class="pill">Google Workspace</span>
+          <span class="pill">Microsoft 365</span>
+          <span class="pill">Slack</span>
+          <span class="pill">Zoom</span>
+          <span class="pill">Microsoft Teams</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="partners">
+  <div class="wrap">
+    <div class="partners-grid">
+      <div class="reveal">
+        <div class="sec-eyebrow">Notable partnerships</div>
+        <h2 style="font-size:28px; font-weight:700; margin-bottom:20px;">Built with institutions who needed it to work the first time.</h2>
+        <ul class="partner-list">
+          <li>UNCDF — UN Capital Development Fund <span>Financial inclusion</span></li>
+          <li>Response Innovation Lab <span>Humanitarian tech</span></li>
+          <li>Danish Refugee Council <span>Field piloting & evaluation</span></li>
+        </ul>
+      </div>
+      <div class="community reveal">
+        <div class="sec-eyebrow">Community</div>
+        <p>I actively mentor aspiring product managers across Uganda through community events, workshops, and peer learning sessions.</p>
+        <div class="edu-block">
+          <h4>Education & certifications</h4>
+          <div class="edu-item"><b>BSc Information Technology</b> — Multitech Business School, Uganda (2016–2018)</div>
+          <div class="edu-item"><b>Advanced Product Management</b> — Refactory Academy, Uganda (2019)</div>
+          <div class="edu-item"><b>Process Optimization</b> — MF Trainamentos, Brazil (2022)</div>
+          <div class="edu-item"><b>Lean Six Sigma</b> — White Belt</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build something<br>that <span class="accent">multiplies</span>.</h2>
+    <p class="sub">Open to Senior PM and Head of Product roles — Remote EMEA </p>
+    <div class="contact-cta">
+      <a class="btn btn-primary" href="mailto:lubangarogers733@gmail.com">lubangarogers733@gmail.com</a>
+      <a class="btn btn-ghost" href="tel:+256704927484">+256 704 927 484</a>
+    </div>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/lubanga-rogers-a4b354160/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:lubangarogers733@gmail.com">Email</a>
+      <span>Kampala, Uganda</span>
+    </div>
+    <div class="foot-note">© 2026 Lubanga Rogers</div>
+  </div>
+</section>
+
+<script>
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
